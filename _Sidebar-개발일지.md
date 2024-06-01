@@ -1,4 +1,4 @@
-## 개발 일지 💻
+# 개발 일지 💻
 
 <details> 
 <summary> 예진 🎀 </summary>
