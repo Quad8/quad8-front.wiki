@@ -28,7 +28,8 @@
 <summary> 예진 🐥 </summary>
 <div >
 
-- [[Rating 평점 컴포넌트|Rating-평점-컴포넌트]]
+- [[Rating 별점 컴포넌트|Rating-별점-컴포넌트]]
+- [[Like 찜, 좋아요 컴포넌트|Like-찜-좋아요-컴포넌트]]
 
 </div></details>
 
