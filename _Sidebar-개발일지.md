@@ -38,6 +38,6 @@
 <summary> 도원 🦝 </summary>
 <div >
 
-- [[Rating 평점 컴포넌트|Rating-평점-컴포넌트]]
+- [[헤더 컴포넌트]]
 
 </div></details>
