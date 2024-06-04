@@ -6,5 +6,6 @@ Error: React Hook "useState" is called in function "page" that is neither a Reac
 
 
 **문제 해결**
+
 컴포넌트의 이름이 소문자라 문제 발생~
 page -> Page 로 바꾸니까 해결됨!
