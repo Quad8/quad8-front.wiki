@@ -17,7 +17,7 @@ const cn = classNames.bind(styles);
 
 그 다음 이거 입력 해주면 끗~
 ```json
-// typescriptreact.json 
+/* typescriptreact.json */ 
 
 "classname import" :{
     "prefix": "cls",
