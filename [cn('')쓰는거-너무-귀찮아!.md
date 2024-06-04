@@ -39,7 +39,5 @@ const cn = classNames.bind(styles);
 }
 
 ```
-![B709B10F-53F2-4D05-B334-DA99C6C666E2_4_5005_c](https://github.com/Quad8/quad8-front/assets/132687752/04b8dcd4-427d-4355-9894-cd8dab4c69c6)
 
-
-
+cn/cls 누르면 자동완성됨 능률 팡팡
