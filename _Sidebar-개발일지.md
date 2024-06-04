@@ -4,7 +4,7 @@
 <summary> 민정 🐶 </summary>
 <div >
 
-- [[Rating 평점 컴포넌트|Rating-평점-컴포넌트]]
+- [[event 타입 지정하기|event-타입-지정하기]]
 
 </div></details>
 
