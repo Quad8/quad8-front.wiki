@@ -5,7 +5,8 @@
     2. aws측에 직접 문의하여 계정 검토 진행 ⇒ 하루만에 구매 가능 피드백 회신
     3. [[keydeuk.com](http://keydeuk.com/)](http://keydeuk.com) 도메인 14$에 구매 완료
     
-    ![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/3599f727-82ed-413b-9be9-a6d09c79cc67/04ddeeb0-a9a4-4d29-846e-ac09f3b7961b/Untitled.png)
+![스크린샷 2024-06-03 오전 2 07 16](https://github.com/Quad8/quad8-front/assets/155048805/14e4a4d2-6ed7-4f74-8b81-a61e806dfe46)
+
     
 2. Next.js의 `output: “export”` 를 사용한 배포
     1. 작업 진행
