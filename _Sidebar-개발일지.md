@@ -13,7 +13,7 @@
 <summary> 보경 🦖 </summary>
 <div >
 
-- [[Rating 평점 컴포넌트|Rating-평점-컴포넌트]]
+- [[aws 배포 관련]]
 
 </div></details>
 
