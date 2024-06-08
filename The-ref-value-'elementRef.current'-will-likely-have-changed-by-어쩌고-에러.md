@@ -1,7 +1,12 @@
 ## 문제 상황
 
 intersection observer API를 이용해 스크롤업 버튼 구현을 했다.
+
 npm run build에서 경고창이 발생했다.
+
+**build 과정에서 에러가 나니 아주 주의 바람**
+<br>
+<br>
 
 **왜?** 
 <br>
