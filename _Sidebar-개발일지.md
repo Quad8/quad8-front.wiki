@@ -8,7 +8,7 @@
 - [[React Hook "useState" is called in function "page" that is neither a React function component nor a custom React Hook function|React-Hook-"useState"-is-called-in-function-"page"-that-is-neither-a-React-function-component-nor-a-custom-React-Hook-function]]
 - [[className을 prop으로 넣고 싶어요|className을-prop으로-넣고-싶어요]]
 - [[The ref value 'elementRef.current' will likely have changed by 어쩌고 에러| The-ref-value-'elementRef.current'-will-likely-have-changed-by-어쩌고-에러]]
-- [[button 안에 button | button-안에-button ]]
+- [[react hydration error | react-hydration-error ]]
 
 </div></details>
 
