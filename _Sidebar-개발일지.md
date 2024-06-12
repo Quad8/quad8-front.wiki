@@ -9,6 +9,7 @@
 - [[className을 prop으로 넣고 싶어요|className을-prop으로-넣고-싶어요]]
 - [[The ref value 'elementRef.current' will likely have changed by 어쩌고 에러| The-ref-value-'elementRef.current'-will-likely-have-changed-by-어쩌고-에러]]
 - [[react hydration error | react-hydration-error ]]
+- [[input type='file' | input-type='file]]
 
 </div></details>
 
