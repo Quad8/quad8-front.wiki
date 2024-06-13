@@ -10,6 +10,7 @@
 - [[The ref value 'elementRef.current' will likely have changed by 어쩌고 에러| The-ref-value-'elementRef.current'-will-likely-have-changed-by-어쩌고-에러]]
 - [[react hydration error | react-hydration-error ]]
 - [[input type='file' | input-type='file]]
+- [[ObjectRef와 MutableRefObject | ObjectRef와-MutableRefObject]]
 
 </div></details>
 
