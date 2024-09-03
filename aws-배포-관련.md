@@ -2,10 +2,12 @@
 
 1. 도매인 구매 관련
     1. 결제가 정상적으로 진행되지 않음
-    2. aws측에 직접 문의하여 계정 검토 진행 ⇒ 하루만에 구매 가능 피드백 회신
+      ![스크린샷 2024-06-03 오전 2 07 16](https://github.com/Quad8/quad8-front/assets/155048805/14e4a4d2-6ed7-4f74-8b81-a61e806dfe46)
+    2. aws측에 직접 문의하여 계정 검토 진행 ⇒ 하루만에 구매 가능 피드백 회신      
+      ![image](https://github.com/user-attachments/assets/52ab3bb8-01d2-4d4a-a257-d1625df833a7)
     3. [[keydeuk.com](http://keydeuk.com/)](http://keydeuk.com) 도메인 14$에 구매 완료
     
-![스크린샷 2024-06-03 오전 2 07 16](https://github.com/Quad8/quad8-front/assets/155048805/14e4a4d2-6ed7-4f74-8b81-a61e806dfe46)
+
 
     
 2. Next.js의 `output: “export”` 를 사용한 배포
@@ -39,6 +41,9 @@
         2. 호스팅을 안하면 누군가의 컴퓨터에서 직접 server를 돌려야 하는건가? 싶음
     2. EC2 를 사용한 서버 구축
         1. `route53`에서 도메인 준비
+           - 도메인 서버가 맞지 않는 문제가 발생하여 우여곡절 끝에 문의로 해결
+             ![image](https://github.com/user-attachments/assets/58579ed9-3222-47a9-995b-8579c1231bc6)
+
         2. 준비된 도메인에 HTTPS 인증서 **`AWS Certificate Manager(ACM)` 발급**
         3. EC2 인스턴스 생성 ⇒ ubuntu22.0 사용 프리티어 요금제 적용
         4. EC2 인스턴스로 연결 접속하여 node.js등 필수 요소 설치와 프로젝트 폴더 git clone 진행 후 npm run build && start 작동 확인
@@ -62,3 +67,34 @@
                         2. 현재 이런 방식으로 접근중인데… 도메인으로 연결까지는 되고있지 않은 상황입니다.
                         3. https 인증관련해서 뭔가 시스템적으로 막힌거같아서 aws문의 대기중입니다
                         4. 24.06.04 기준 퍼블릭 ip로 접속 가능
+            2. codeDeploy를 사용한 배포에서의 지연시간
+                1. 배포시간이 길게는 1시간이 넘어가는 경우가 발생
+                2. 세부 이벤트 확인 결과 BlockTraffic 등에서 많은 지연시간이 발생하는것으로 확인
+                3. 인스턴스 로드밸런싱 대상그릅에서 등록취소지연 기본값 수정 300 ⇒ 60
+                4. 상태검사 설정 완화 진행
+4. 배포 이후 요금 청구 발생
+    1. 확인 결과 `IPv4` 주소 사용으로 비용이 청구되는 것을 확인
+      ![image](https://github.com/user-attachments/assets/4947f024-2d10-409b-b17d-3ea28591d9ac)
+    2. 사용중인 VPC 확인 결과 EC2에 부여된 public IP 이외 ALB에서 추가적으로 사용중인 2개의 ip주소 확인
+      ![image](https://github.com/user-attachments/assets/b0c94b64-e53e-4825-be2a-17fe1e25b3c4)
+      ![image](https://github.com/user-attachments/assets/e2fe8add-dee7-4f30-abdc-c0a0f323aa17)
+3. 구글링을 통해 여러 블로그와 커뮤니티 확인 결과 Nginx를 사용하면 자체 SSL발급과 도메인 호스팅이 가능하다는 것을 알게됨
+    1. [https://homebody-coder.tistory.com/entry/Nginx-AWS-EC2를-활용하여-React와-Node-서버-배포해보기-1탄](https://homebody-coder.tistory.com/entry/Nginx-AWS-EC2%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%98%EC%97%AC-React%EC%99%80-Node-%EC%84%9C%EB%B2%84-%EB%B0%B0%ED%8F%AC%ED%95%B4%EB%B3%B4%EA%B8%B0-1%ED%83%84)
+    2. [https://velog.io/@naringst/ec2로-next-배포한-환경에서-nginx로-https-설정하기](https://velog.io/@naringst/ec2%EB%A1%9C-next-%EB%B0%B0%ED%8F%AC%ED%95%9C-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-nginx%EB%A1%9C-https-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
+    3. [[https://velog.io/@100journey/웹서버에-HTTPS-적용하기-Lets-Encrypt-Nginx-AWS-EC2](https://velog.io/@100journey/%EC%9B%B9%EC%84%9C%EB%B2%84%EC%97%90-HTTPS-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0-Lets-Encrypt-Nginx-AWS-EC2)](https://velog.io/@100journey/%EC%9B%B9%EC%84%9C%EB%B2%84%EC%97%90-HTTPS-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0-Lets-Encrypt-Nginx-AWS-EC2)
+    4. EC2 서버에 맞는 명령어로 해당 블로그 내용을 참고해서 따라가면 경제적으로 배포가 가능하다.
+4. 적용 후 문제 발생
+    ![image](https://github.com/user-attachments/assets/75485e85-a7da-4e0d-ad2c-70b39e865669)
+    1. https://inchan.dev/posts/202403051214/
+    2. https://blog.stackframe.dev/55
+    3. 위 블로그 내용에도 있지만 프록싱을 통한 HTTPS 적용시 네트워크 속도가 저하되는 문제가 발생하는듯 하다
+    4. 괜찮을거라 생각했지만 속도 차이가 너무 심해서 다시 로드밸런서 사용으로 롤백을 고민해 봐야겠다.
+        1. 08.22 갑작스러운 프리티어 요금 경보로 인해 원인 파악 진행
+            ![image](https://github.com/user-attachments/assets/ba6edcea-02d7-4366-958c-f4ae17a470a7)
+            1. 예상 문제점
+                1. 마지막 merge pr로 인한 네트워크 무한 호출
+                2. Nginx 프록싱으로 인한 AWS Data Transfer 문제 발생
+                    1. [https://velog.io/@jminkyoung/AWS-EC2-인스턴스-지역-변경시-요금발생](https://velog.io/@jminkyoung/AWS-EC2-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%A7%80%EC%97%AD-%EB%B3%80%EA%B2%BD%EC%8B%9C-%EC%9A%94%EA%B8%88%EB%B0%9C%EC%83%9D)
+        2. https://shortcuts.tistory.com/56
+        3. 08.22 ALB를 통한 호스팅으로 롤백 진행
+    5. vercel 배포로 시도해도 될거같은데 이건 fork브랜치만 해당되는듯?
