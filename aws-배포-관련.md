@@ -98,3 +98,8 @@
         2. https://shortcuts.tistory.com/56
         3. 08.22 ALB를 통한 호스팅으로 롤백 진행
     5. vercel 배포로 시도해도 될거같은데 이건 fork브랜치만 해당되는듯?
+
+## 2024.12.09 추가
+![image](https://github.com/user-attachments/assets/898785c6-e9fd-4ee6-9efa-80ec50187319)
+- 현재 aws 배포 유지중
+- 월 평균 요금 2만원 청구
