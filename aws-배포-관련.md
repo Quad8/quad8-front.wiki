@@ -103,3 +103,22 @@
 ![image](https://github.com/user-attachments/assets/898785c6-e9fd-4ee6-9efa-80ec50187319)
 - 현재 aws 배포 유지중
 - 월 평균 요금 2만원 청구
+
+## 2024.12.12 추가
+![image](https://github.com/user-attachments/assets/a6422851-cb04-44bc-93d1-14610141838e)
+- AWS 프리티어 기본 요금인 Data Transfer 100GB 를 넘는 데이터 요청 발생 (약 500GB)
+  - AWS 프리티어 요금 이상의 비용 발생
+  - Vercel로 배포 이동 및 도메인 재연결 (keydeuk.com 유지)
+  - Vercel로 이동 후 Vercel log에서 이상 현상 발견
+![image](https://github.com/user-attachments/assets/2992e65b-182e-431f-96d6-d119986a4af3)
+  - 호스팅중인 keydeuk.com 주소의 shop페이지로 무수한 요청이 발생하는것을 발견
+  - 이유를 찾아본 결과 악성봇과 디도스 그리고 인터넷 크롤러의 요청으로 발생하는것으로 확인
+  - vercel의 bad bot block 적용 및 관련 자료 확인 후 동일하게 적용
+    - 참고자료: 
+      - https://github.com/orgs/vercel/discussions/74#discussioncomment-7742152
+      - https://vercel.com/templates/other/block-bad-bots-firewall-rule
+      - https://aegypius.tistory.com/entry/%EC%95%85%EC%84%B1bot-%EC%B0%A8%EB%8B%A8%ED%95%98%EA%B8%B0-feat-mj12botcommajestic12
+![image](https://github.com/user-attachments/assets/dcda7a60-4fe9-4c85-843a-238540d07d93)
+  - 적용 이후 요청 재확인 완료
+ 
+
