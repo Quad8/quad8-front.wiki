@@ -121,4 +121,9 @@
 ![image](https://github.com/user-attachments/assets/dcda7a60-4fe9-4c85-843a-238540d07d93)
   - 적용 이후 요청 재확인 완료
  
+## 2024.12.24 추가
+![image](https://github.com/user-attachments/assets/2f9d8450-bf45-492c-ae19-2beeded0b3d6)
+
+백엔드 배포 종료로 인하여 프로젝트 일부 서비스 이용 불가
+배포는 vercel 기반으로 유지중
 
